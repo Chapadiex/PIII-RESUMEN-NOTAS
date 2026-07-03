@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Notas — Programación III</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="contenedor">
+
+    <!-- ================= Pantalla de acceso ================= -->
+    <section id="pantalla-login">
+      <header class="encabezado">
+        <p class="institucion" id="institucion">UTN FRC</p>
+        <h1 id="materia">Programación III</h1>
+        <p class="actualizacion" id="fecha-actualizacion">Cargando datos…</p>
+      </header>
+
+      <form class="buscador" id="form-busqueda">
+        <input type="text" id="input-legajo" placeholder="Ingresá tu legajo"
+               inputmode="numeric" autocomplete="off" autofocus>
+        <button type="submit" id="btn-buscar">Consultar</button>
+      </form>
+      <p class="ayuda">Solo se muestra la información correspondiente al legajo ingresado.</p>
+
+      <p class="mensaje oculto" id="mensaje"></p>
+
+    </section>
+
+    <!-- ================= Pantalla de resultado ================= -->
+    <section class="oculto" id="pantalla-resultado">
+
+      <div class="barra-superior">
+        <p class="institucion">Consulta de notas</p>
+        <button type="button" class="btn-secundario" id="btn-nueva-consulta">Nueva consulta</button>
+      </div>
+
+      <!-- Datos del alumno + Notas principales (50/50) -->
+      <div class="fila-50">
+      <div class="tarjeta">
+        <h3>Datos del alumno</h3>
+        <dl class="datos-alumno">
+          <div><dt>Legajo</dt><dd id="dato-legajo"></dd></div>
+          <div><dt>Apellido y nombre</dt><dd id="dato-nombre"></dd></div>
+          <div><dt>Comisión</dt><dd id="dato-comision"></dd></div>
+          <div><dt>Materia</dt><dd id="dato-materia"></dd></div>
+          <div><dt>Última actualización</dt><dd id="dato-fecha"></dd></div>
+        </dl>
+      </div>
+
+      <!-- Notas principales -->
+      <div class="tarjeta">
+        <h3>Notas principales</h3>
+        <ul class="lista-notas" id="lista-notas-principales"></ul>
+        <div class="nota-redondeo">
+          <p><strong>Nota sobre redondeo:</strong> el criterio aplica solamente para la nota final de cuestionarios.</p>
+          <p>Toda nota con decimal igual o superior a .50 se redondea al número entero inmediato superior. Toda nota con decimal igual o inferior a .49 se redondea al número entero inferior.</p>
+          <p><strong>Ejemplos:</strong> 5.50 se redondea a 6 y se considera aprobada. 5.49 se redondea a 5 y no alcanza la condición de aprobación.</p>
+        </div>
+      </div>
+      </div>
+
+      <!-- Detalle de cuestionarios -->
+      <div class="tarjeta tarjeta-detalle">
+        <details id="detalle-cuestionarios">
+          <summary>
+            <span>Detalle de cuestionarios <span class="ayuda-inline">(información complementaria)</span></span>
+            <span class="accion-detalle">Ver detalle</span>
+          </summary>
+          <div class="detalle-columnas">
+            <div>
+              <p class="titulo-columna">Frontend</p>
+              <ul class="lista-notas" id="lista-cuestionarios-fe"></ul>
+            </div>
+            <div>
+              <p class="titulo-columna">Backend</p>
+              <ul class="lista-notas" id="lista-cuestionarios-be"></ul>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Resumen y recomendación -->
+      <div class="condicion" id="condicion">
+        <p class="etiqueta">Resumen y recomendación académica</p>
+        <p class="valor" id="condicion-valor"></p>
+        <p class="parrafo" id="condicion-motivo"></p>
+        <div class="instancias">
+          <div id="bloque-aprobadas">
+            <p class="subtitulo">Instancias aprobadas</p>
+            <ul id="lista-aprobadas"></ul>
+          </div>
+          <div id="bloque-recuperar">
+            <p class="subtitulo">Instancias a recuperar</p>
+            <ul id="lista-recuperar"></ul>
+          </div>
+        </div>
+        <p class="parrafo recomendacion" id="condicion-recomendacion"></p>
+      </div>
+
+      <div class="tarjeta temas-recuperacion">
+        <h3>Temas a recuperar cuestionarios</h3>
+        <div class="temas-grid">
+          <div>
+            <h4>Frontend</h4>
+            <ul>
+              <li><strong>C1:</strong> Repaso de HTML, CSS y Accesibilidad (Unidad 1)</li>
+              <li><strong>C2:</strong> JavaScript y DOM (Unidad 1)</li>
+              <li><strong>C3:</strong> Integrador de Unidad 1 (Unidad 1)</li>
+              <li><strong>C4:</strong> TypeScript completo (Unidad 2)</li>
+              <li><strong>C5:</strong> Introducción a Angular: SPA, comandos y componentes (Unidad 3)</li>
+              <li><strong>C6:</strong> Ciclo de vida, databinding, directivas y pipes (Unidad 3)</li>
+              <li><strong>C7:</strong> Comunicación entre componentes, routing y lazy loading (Unidad 3)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Backend</h4>
+            <ul>
+              <li><strong>C1:</strong> Lenguaje Java, colecciones y Maven (Unidad 1)</li>
+              <li><strong>C2:</strong> Programación Orientada a Objetos y SOLID (Unidad 2)</li>
+              <li><strong>C3:</strong> Algoritmos (Unidad 3)</li>
+              <li><strong>C4:</strong> Patrones de diseño (Unidad 4)</li>
+              <li><strong>C5:</strong> Spring Boot y microservicios (Unidad 5)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="data/notas-programacion-iii.local.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
